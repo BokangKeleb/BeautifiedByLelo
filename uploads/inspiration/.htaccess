@@ -1,0 +1,4 @@
+# Uploaded images must never be run as code.
+<FilesMatch "\.(php|phtml|php[0-9]|phps)$">
+    Require all denied
+</FilesMatch>

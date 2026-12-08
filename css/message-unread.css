@@ -1,0 +1,9 @@
+[data-message-unread][hidden],
+[data-message-thread-unread][hidden],
+[data-message-notification-unread][hidden] { display: none !important; }
+.message-unread-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; min-height: 20px; box-sizing: border-box; padding: 2px 6px; border-radius: 999px; background: #8e593b; color: #fff; font: 600 11px/1.2 Arial, sans-serif; vertical-align: middle; white-space: nowrap; }
+.bbl-account-unread-control { position: relative; }
+.bbl-account-unread-badge { position: absolute; top: -5px; right: -8px; }
+.message-update-actions { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
+.message-update-actions form { margin: 0; }
+.message-update-actions .link-button { padding: 0; font: inherit; }

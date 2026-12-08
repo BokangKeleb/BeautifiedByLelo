@@ -1,0 +1,80 @@
+/* Approved Design 2 colours are inherited from style.css.
+   These rules only style the shared header/footer, not the page content. */
+body.bbl-shell { padding-top: 0; }
+.bbl-header, .bbl-footer { color: var(--color-black); font-family: var(--font-body); font-size: 14px; line-height: 20px; }
+.bbl-header { position: sticky; top: 0; z-index: 1000; flex: none; width: 100%; background: var(--color-white); }
+.bbl-header-main { max-width: 1360px; margin: 0 auto; padding: 24px; display: flex; align-items: center; gap: 28px; }
+.bbl-logo-link { display: block; flex: 0 0 165px; }
+.bbl-header-logo { width: 165px; height: 73px; object-fit: contain; }
+.bbl-search { flex: 1 1 640px; max-width: 640px; min-width: 100px; height: 48px; display: flex; align-items: center; background: var(--color-light-cream); }
+.bbl-search input { min-width: 0; width: 100%; height: 100%; padding: 12px; border: 0; border-radius: 0; background: transparent; color: var(--color-black); font-size: 16px; line-height: 24px; appearance: none; }
+.bbl-search input::placeholder { color: var(--color-muted); opacity: 1; }
+.bbl-search button { border: 0; background: transparent; padding: 12px; width: 48px; height: 48px; flex: none; cursor: pointer; color: inherit; }
+.bbl-search button img, .bbl-header-control img { width: 24px; height: 24px; max-width: none; flex: none; }
+.bbl-header-actions { display: flex; align-items: center; gap: 28px; flex: none; }
+.bbl-header-control { display: flex; align-items: center; gap: 28px; min-height: 44px; white-space: nowrap; cursor: pointer; position: relative; }
+.bbl-currency { font-size: 12px; font-weight: 500; line-height: 18px; width: 40px; }
+.bbl-cart-badge { display: none; }
+.bbl-desktop-nav { display: flex; justify-content: center; gap: 40px; padding: 16px 24px; background: var(--color-light-cream); }
+.bbl-desktop-nav a { text-transform: uppercase; }
+.bbl-header a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 6px; }
+.bbl-header a:hover, .bbl-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bbl-header :focus-visible, .bbl-footer :focus-visible { outline: 2px solid var(--color-black); outline-offset: 3px; }
+.bbl-header summary { list-style: none; }
+.bbl-header summary::-webkit-details-marker { display: none; }
+.bbl-account-menu { position: relative; }
+.bbl-account-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 200px; background: var(--color-white); border: 1px solid var(--color-cream); box-shadow: 0 8px 20px #0f0f0f14; padding: 8px; }
+.bbl-account-panel a, .bbl-menu-panel a { display: block; padding: 12px 16px; }
+.bbl-mobile-menu { display: none; }
+.bbl-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.bbl-footer { flex: none; background: var(--color-background); }
+.bbl-footer-inner { max-width: 1360px; margin: 0 auto; padding: 48px; }
+.bbl-footer-columns { display: grid; grid-template-columns: 280px repeat(3, minmax(0, 1fr)); gap: 40px; }
+.bbl-footer-brand, .bbl-footer-group { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+.bbl-footer-brand { gap: 12px; }
+.bbl-footer-brand p { color: var(--color-muted); }
+.bbl-footer-logo { width: 150px; height: 75px; object-fit: contain; }
+.bbl-social-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.bbl-footer-group h2 { margin: 0; font-family: var(--font-heading); font-size: 18px; font-weight: 500; line-height: 26px; }
+.bbl-footer-group a { overflow-wrap: anywhere; }
+.bbl-footer-bottom { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-cream); color: var(--color-muted); }
+
+@media (max-width: 1199px) and (min-width: 901px) {
+    .bbl-header-main, .bbl-header-actions { gap: 20px; }
+    .bbl-header-control { gap: 12px; }
+    .bbl-currency { display: none; }
+    .bbl-footer-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 900px) {
+    .bbl-header-main { display: grid; grid-template-columns: 44px 116px minmax(0, 1fr); gap: 0 16px; padding: 16px 16px 12px; }
+    .bbl-mobile-menu { display: block; grid-column: 1; grid-row: 1; }
+    .bbl-mobile-menu summary { display: flex; align-items: center; justify-content: flex-start; min-width: 44px; min-height: 44px; cursor: pointer; }
+    .bbl-logo-link { grid-column: 2; grid-row: 1; }
+    .bbl-header-logo { width: 116px; height: 51px; }
+    .bbl-header-actions { grid-column: 3; grid-row: 1; justify-content: flex-end; gap: 12px; }
+    .bbl-header-control { justify-content: center; width: 44px; min-height: 44px; gap: 0; }
+    .bbl-control-label, .bbl-currency, .bbl-desktop-nav { display: none; }
+    .bbl-search { grid-column: 1 / -1; grid-row: 2; margin-top: 16px; width: 100%; max-width: none; height: 44px; }
+    .bbl-search button { width: 44px; height: 44px; padding: 10px; }
+    .bbl-search input { font-size: 16px; }
+    .bbl-cart-badge { display: block; position: absolute; top: -2px; right: -2px; min-width: 18px; padding: 0 4px; border-radius: 12px; background: var(--color-cream); color: var(--color-black); font-size: 11px; line-height: 18px; text-align: center; }
+    .bbl-menu-panel { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 145px); overflow-y: auto; background: var(--color-white); border-bottom: 1px solid var(--color-cream); box-shadow: 0 8px 20px #0f0f0f14; padding: 8px 16px; }
+    .bbl-footer-inner { padding: 32px 24px; }
+    .bbl-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+}
+@media (max-width: 600px) {
+    .bbl-footer-inner { padding: 24px; }
+    .bbl-footer-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+    .bbl-header-main { column-gap: 8px; }
+    .bbl-header-actions { gap: 4px; }
+}
+
+/* Progressive scroll behaviour: without JavaScript the full header stays visible. */
+.bbl-header { transition: top 180ms ease; }
+.bbl-header.bbl-header-collapsed { top: calc(-1 * var(--bbl-header-hide-offset, 0px)); }
+@media (prefers-reduced-motion: reduce) {
+    .bbl-header { transition: none; }
+}

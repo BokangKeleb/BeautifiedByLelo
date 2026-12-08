@@ -1,0 +1,5 @@
+# Uploaded images must never be run as code.
+Options -Indexes
+<FilesMatch "\.(php|phtml|php[0-9]?|phar|phps)$">
+    Require all denied
+</FilesMatch>

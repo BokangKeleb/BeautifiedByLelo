@@ -1,0 +1,41 @@
+# Private credentials and environment-specific settings
+.env
+.env.*
+!.env.example
+/includes/config.local.php
+/includes/config.local.*.php
+!/includes/config.local.example.php
+
+# Runtime logs and generated output
+*.log
+/storage/*
+!/storage/.htaccess
+!/storage/.gitkeep
+
+# Uploaded customer/product media is managed outside source control.
+/uploads/**
+!/uploads/.htaccess
+!/uploads/*/
+!/uploads/*/.htaccess
+!/uploads/*/.gitkeep
+
+# Hosting-specific configuration
+/.user.ini
+/php.ini
+/.well-known/
+
+# Database exports, backups and packaged releases
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.old
+*.zip
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

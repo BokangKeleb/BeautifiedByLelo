@@ -1,0 +1,47 @@
+/* One responsive navigation system for every admin screen. */
+body.bbl-admin .sidebar.bbl-admin-sidebar { box-sizing: border-box; position: fixed; inset: 0 auto 0 0; width: 260px; height: 100dvh; min-height: 100vh; padding: 0; overflow-y: auto; background: #fff; border-right: 1px solid #e9e3d8; color: #0f0f0f; z-index: 100; scrollbar-width: thin; }
+body.bbl-admin .bbl-admin-sidebar .admin-brand { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0 20px 8px; padding: 22px 14px 20px; border-bottom: 1px solid #eee9df; background: #fff; text-decoration: none; }
+.bbl-admin-sidebar .admin-brand img { display: block; width: 166px; height: 67px; object-fit: contain; }
+.bbl-admin-sidebar .admin-brand > span { color: #756345; font-size: 11px; font-weight: 700; letter-spacing: .17em; }
+.bbl-admin-menu { margin: 0; }
+.bbl-admin-menu > summary { display: none; cursor: pointer; list-style: none; }
+.bbl-admin-menu > summary::-webkit-details-marker { display: none; }
+.bbl-admin-menu > summary svg, .bbl-admin-sidebar .nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.bbl-admin-sidebar .admin-menu-content { padding: 0 14px 20px; }
+body.bbl-admin .bbl-admin-sidebar .nav { display: flex; flex-direction: column; margin: 0; padding: 0; gap: 3px; }
+.bbl-admin-sidebar .admin-nav-group { margin-top: 12px; }
+.bbl-admin-sidebar .admin-nav-label { margin: 0; padding: 6px 14px 7px; color: #756b5d; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+body.bbl-admin .bbl-admin-sidebar .nav a { display: flex; align-items: center; gap: 11px; min-height: 44px; margin: 2px 0; padding: 10px 14px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #595347; font-size: 14px; font-weight: 500; line-height: 1.35; text-decoration: none; }
+body.bbl-admin .bbl-admin-sidebar .nav a:hover { background: #f7f4ee; color: #0f0f0f; }
+body.bbl-admin .bbl-admin-sidebar .nav a.active { background: #f0e8d9; border-color: #e9dcc5; color: #0f0f0f; font-weight: 700; }
+.bbl-admin-sidebar .nav a > span:not(.message-unread-badge) { flex: 1; }
+.bbl-admin-sidebar .nav a.active svg { color: #96733a; }
+.bbl-admin-sidebar .admin-nav-footer { border-top: 1px solid #eee9df; margin: 22px 6px 0; padding: 17px 8px 0; }
+.bbl-admin-sidebar .admin-profile { display: flex; align-items: center; gap: 10px; padding: 0 0 13px; }
+.bbl-admin-sidebar .admin-profile div { min-width: 0; }
+.bbl-admin-sidebar .admin-profile strong { display: block; color: #28231c; font-size: 14px; overflow-wrap: anywhere; }
+.bbl-admin-sidebar .admin-profile div > span { display: block; margin-top: 3px; color: #6b6154; font-size: 12px; }
+.bbl-admin-sidebar .admin-avatar { display: grid; place-items: center; width: 33px; height: 33px; flex: 0 0 auto; border-radius: 50%; background: #f0e8d9; color: #7e6235; font-size: 12px; font-weight: 700; }
+body.bbl-admin .bbl-admin-sidebar .admin-nav-footer > a { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 9px 0; color: #6b6154; background: transparent; font-size: 13px; text-decoration: none; }
+body.bbl-admin .bbl-admin-sidebar .admin-nav-footer > a:hover, body.bbl-admin .bbl-admin-sidebar .admin-nav-footer > a.active { color: #0f0f0f; text-decoration: underline; text-underline-offset: 4px; }
+body.bbl-admin .bbl-admin-sidebar a:focus-visible, body.bbl-admin .bbl-admin-menu > summary:focus-visible { outline: 2px solid #96733a; outline-offset: 2px; }
+body.bbl-admin .bbl-admin-sidebar .admin-skip-link { position: absolute; top: -70px; left: 10px; padding: 12px; background: #0f0f0f; color: #fff; font-size: 12px; z-index: 2; }
+body.bbl-admin .bbl-admin-sidebar .admin-skip-link:focus { top: 10px; }
+body.bbl-admin .bbl-admin-sidebar ~ .main { margin-left: 260px; width: calc(100% - 260px); min-width: 0; box-sizing: border-box; }
+@media (max-width: 900px) {
+    body.bbl-admin .sidebar.bbl-admin-sidebar { position: relative; width: 100%; min-height: 0; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid #e9e3d8; }
+    body.bbl-admin .bbl-admin-sidebar .admin-brand { align-items: flex-start; margin: 0; border-bottom: 0; padding: 15px 20px; gap: 4px; width: max-content; }
+    .bbl-admin-sidebar .admin-brand img { width: 129px; height: 51px; }
+    .bbl-admin-sidebar .admin-brand > span { width: 129px; text-align: center; font-size: 9px; }
+    .bbl-admin-menu > summary { display: flex; position: absolute; top: 28px; right: 20px; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; border: 1px solid #e4ddcf; border-radius: 6px; color: #393126; font-size: 14px; font-weight: 600; background: #fcfcfb; }
+    .bbl-admin-menu[open] > summary { background: #f0e8d9; }
+    .bbl-admin-sidebar .admin-menu-content { border-top: 1px solid #eee9df; padding: 6px 16px 18px; }
+    body.bbl-admin .bbl-admin-sidebar .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px 16px; }
+    .bbl-admin-sidebar .admin-nav-footer { margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 15px; }
+    .bbl-admin-sidebar .admin-profile { grid-column: 1 / -1; }
+    body.bbl-admin .bbl-admin-sidebar .admin-nav-footer > a { min-height: 44px; }
+    body.bbl-admin .bbl-admin-sidebar ~ .main { margin-left: 0; width: 100%; }
+    body.bbl-admin .layout { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) { .bbl-admin-sidebar .nav a { transition: background-color .15s ease, color .15s ease; } }
+@media print { body.bbl-admin .sidebar.bbl-admin-sidebar { display: none; } body.bbl-admin .bbl-admin-sidebar ~ .main { margin-left: 0; width: 100%; } }
